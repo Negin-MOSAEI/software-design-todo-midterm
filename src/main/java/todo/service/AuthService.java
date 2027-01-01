@@ -1,14 +1,14 @@
 package todo.service;
 
 import todo.model.Account;
-import todo.repository.AccountStore;
+import todo.repository.AccountRepository;
 
 public final class AuthService {
-    private final AccountStore accounts;
+    private final AccountRepository accounts;
     private final Session session;
     private final PasswordHasher hasher;
 
-    public AuthService(AccountStore accounts, Session session, PasswordHasher hasher) {
+    public AuthService(AccountRepository accounts, Session session, PasswordHasher hasher) {
         this.accounts = accounts;
         this.session = session;
         this.hasher = hasher;

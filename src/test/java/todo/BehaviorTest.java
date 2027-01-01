@@ -28,7 +28,10 @@ public class BehaviorTest {
         Session session = new Session();
         MutableClock clock = new MutableClock();
         AuthService auth = new AuthService(accounts, session, new PasswordHasher());
-        TodoService todo = new TodoService(new ListStore(), new TaskStore(), session, clock);
+        ListRepository lists = new ListStore();
+        TaskRepository tasks = new TaskStore();
+        TodoService todo = new TodoService(new ListService(lists, tasks, session),
+            new TaskService(lists, tasks, session, clock));
         // 1–3: registration, authentication, logout, all member operations guarded
         reject(() -> auth.register("  ", "password"), "الزامی");
         reject(() -> auth.register("alice", "short"), "۸");

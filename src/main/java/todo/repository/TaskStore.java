@@ -3,7 +3,7 @@ package todo.repository;
 import java.util.*;
 import todo.model.*;
 
-public final class TaskStore {
+public final class TaskStore implements TaskRepository {
     private final Map<Long, Task> rows = new LinkedHashMap<>();
     private long nextId = 1;
 
@@ -19,6 +19,6 @@ public final class TaskStore {
         return task;
     }
 
-    public void update(Task task) { rows.put(task.id(), task); }
-    public void delete(long id) { rows.remove(id); }
+    public void update(Task task) { if (!rows.containsKey(task.id())) throw new DataAccessException("Missing task on update"); rows.put(task.id(), task); }
+    public void delete(long id) { if (rows.remove(id) == null) throw new DataAccessException("Missing record on delete"); }
 }

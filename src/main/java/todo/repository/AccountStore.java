@@ -3,7 +3,7 @@ package todo.repository;
 import java.util.*;
 import todo.model.Account;
 
-public final class AccountStore {
+public final class AccountStore implements AccountRepository {
     private final Map<Long, Account> rows = new LinkedHashMap<>();
     private long nextId = 1;
 
