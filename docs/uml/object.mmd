@@ -26,7 +26,9 @@ class review["review : Task"] {
  due = 2030-01-01
  done = true
 }
-class session["session : Session"] { userId = 1 }
+class session["session : Session"] {
+ userId = 1
+}
 alice -- work : owns
 work -- study : contains
 work -- review : contains

@@ -1,7 +1,11 @@
 classDiagram
 direction TB
-class Main { +main(String[] args) void }
-class ConsoleUI { +run() void }
+class Main {
+ +main(String[] args) void
+}
+class ConsoleUI {
+ +run() void
+}
 class AuthService {
  +register(String username, String password) void
  +login(String username, String password) void
@@ -77,9 +81,15 @@ class TaskRepository {
  +update(Task task) void
  +delete(long id) void
 }
-class AccountStore { -Map rows }
-class ListStore { -Map rows }
-class TaskStore { -Map rows }
+class AccountStore {
+ -Map rows
+}
+class ListStore {
+ -Map rows
+}
+class TaskStore {
+ -Map rows
+}
 class Account {
  +long id
  +String username
