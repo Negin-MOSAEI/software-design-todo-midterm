@@ -1,0 +1,14 @@
+flowchart TD
+  Start([Start]) --> A1
+  A1["Member → 1. select list and supply TaskDraft"]
+  A1 --> A2
+  A2["System → 2. check owner and draft"]
+  A2 --> A3
+  A3["System → 3. create unfinished Task"]
+  A3 --> End([Success])
+  A2 -. alternative 1 .-> X1["2a. missing/foreign"]
+  X1 --> Reject([No change])
+  A2 -. alternative 2 .-> X2["2b. invalid draft → reject"]
+  X2 --> Reject([No change])
+  Start -. guest .-> Auth["Login required"]
+  Auth --> Reject

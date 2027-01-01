@@ -1,0 +1,12 @@
+flowchart TD
+  Start([Start]) --> A1
+  A1["Member → 1. request overdue Tasks"]
+  A1 --> A2
+  A2["System → 2. find own unfinished Tasks with due date before today"]
+  A2 --> A3
+  A3["System → 3. sort by due date and ID, show list name"]
+  A3 --> End([Success])
+  A2 -. alternative 1 .-> X1["2a. no overdue tasks → empty message"]
+  X1 --> Reject([No change])
+  Start -. guest .-> Auth["Login required"]
+  Auth --> Reject

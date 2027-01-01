@@ -1,0 +1,15 @@
+flowchart TB
+ Main["«component» Main / composition root"]
+ CLI["«component» ConsoleUI"]
+ Service["«component» Application services<br/>AuthService, TodoService, ListService, TaskService"]
+ Domain["«component» Domain model and values"]
+ Ports["«interface» AccountRepository<br/>ListRepository, TaskRepository"]
+ Memory["«component» In-memory stores"]
+ Main -. wires .-> CLI
+ Main -. wires .-> Service
+ Main -. wires .-> Memory
+ CLI --> Service
+ Service --> Ports
+ Service --> Domain
+ Memory -. implements .-> Ports
+ Memory --> Domain

@@ -1,0 +1,15 @@
+flowchart TD
+ A([Start]) --> B[CLI receives task ID and proposed edits]
+ B --> C{Authenticated?}
+ C -- no --> R[Reject; no change]
+ C -- yes --> D{Task exists and belongs to user?}
+ D -- no --> R
+ D -- yes --> E{Task unfinished?}
+ E -- no --> R
+ E -- yes --> F{All new fields valid?}
+ F -- no --> R
+ F -- yes --> G[Construct immutable replacement]
+ G --> H[TaskRepository.update]
+ H --> I[Show success]
+ I --> Z([End])
+ R --> Z
