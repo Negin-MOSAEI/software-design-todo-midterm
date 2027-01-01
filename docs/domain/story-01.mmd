@@ -1,0 +1,10 @@
+flowchart TD
+  Start([Start]) --> A1
+  A1["Guest → 1. enter credentials → Account"]
+  A1 --> A2
+  A2["System → 2. trim username, validate and hash secret → Account"]
+  A2 --> A3
+  A3["System → 3. register Account"]
+  A3 --> End([Success])
+  A2 -. alternative 1 .-> X1["2a. invalid input / username occupied → reject, no account"]
+  X1 --> Reject([No change])

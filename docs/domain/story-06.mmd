@@ -1,0 +1,14 @@
+flowchart TD
+  Start([Start]) --> A1
+  A1["Member → 1. select list by ID"]
+  A1 --> A2
+  A2["System → 2. check ownership and no Tasks"]
+  A2 --> A3
+  A3["System → 3. remove TodoList"]
+  A3 --> End([Success])
+  A2 -. alternative 1 .-> X1["2a. missing/foreign → not found"]
+  X1 --> Reject([No change])
+  A2 -. alternative 2 .-> X2["2b. any task → reject"]
+  X2 --> Reject([No change])
+  Start -. guest .-> Auth["Login required"]
+  Auth --> Reject

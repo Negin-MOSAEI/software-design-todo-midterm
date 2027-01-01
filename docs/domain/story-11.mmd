@@ -1,0 +1,16 @@
+flowchart TD
+  Start([Start]) --> A1
+  A1["Member → 1. select Task"]
+  A1 --> A2
+  A2["System → 2. check owner"]
+  A2 --> A3
+  A3["Member → 3. answer Confirmation"]
+  A3 --> A4
+  A4["System → 4. delete Task"]
+  A4 --> End([Success])
+  A2 -. alternative 1 .-> X1["2a. missing/foreign"]
+  X1 --> Reject([No change])
+  A3 -. alternative 2 .-> X2["3a. decline → retain Task"]
+  X2 --> Reject([No change])
+  Start -. guest .-> Auth["Login required"]
+  Auth --> Reject

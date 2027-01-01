@@ -1,0 +1,14 @@
+flowchart TD
+  Start([Start]) --> A1
+  A1["Member → 1. select list"]
+  A1 --> A2
+  A2["System → 2. check ownership"]
+  A2 --> A3
+  A3["System → 3. show Tasks incl. due/status"]
+  A3 --> End([Success])
+  A2 -. alternative 1 .-> X1["2a. missing/foreign → not found"]
+  X1 --> Reject([No change])
+  A3 -. alternative 2 .-> X2["3a. empty → empty message"]
+  X2 --> Reject([No change])
+  Start -. guest .-> Auth["Login required"]
+  Auth --> Reject
