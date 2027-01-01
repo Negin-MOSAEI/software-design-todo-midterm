@@ -1,0 +1,33 @@
+classDiagram
+direction LR
+class alice["alice : Account"] {
+ id = 1
+ username = alice
+ passwordHash = salted digest
+}
+class work["work : TodoList"] {
+ id = 1
+ ownerId = 1
+ name = Work
+}
+class study["study : Task"] {
+ id = 1
+ listId = 1
+ title = Study
+ priority = HIGH
+ due = null
+ done = false
+}
+class review["review : Task"] {
+ id = 2
+ listId = 1
+ title = Review
+ priority = LOW
+ due = 2030-01-01
+ done = true
+}
+class session["session : Session"] { userId = 1 }
+alice -- work : owns
+work -- study : contains
+work -- review : contains
+session .. alice : active
