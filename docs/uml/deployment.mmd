@@ -1,0 +1,14 @@
+flowchart TD
+ Person([User])
+ subgraph Host["«device» Student computer (macOS / Windows / Linux)"]
+  subgraph OS["«execution environment» Operating system"]
+   Terminal["Terminal / console"]
+   subgraph JVM["«execution environment» JVM 17+"]
+    App["«artifact» compiled .class files"]
+    RAM["«artifact» LinkedHashMap data in heap"]
+   end
+  end
+ end
+ Person -->|keyboard / output| Terminal
+ Terminal -->|stdin/stdout| App
+ App -->|in-process calls| RAM

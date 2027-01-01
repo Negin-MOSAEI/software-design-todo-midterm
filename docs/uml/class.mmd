@@ -1,0 +1,158 @@
+classDiagram
+direction TB
+class Main { +main(String[] args) void }
+class ConsoleUI { +run() void }
+class AuthService {
+ +register(String username, String password) void
+ +login(String username, String password) void
+ +logout() void
+ +loggedIn() boolean
+}
+class TodoService {
+ +createList(String name) TodoList
+ +listLists() List~ListSummary~
+ +deleteList(long id) void
+ +addTask(long listId, TaskDraft draft) Task
+ +listTasks(long listId) List~Task~
+ +getTask(long id) Task
+ +editTask(long id, TaskDraft draft) Task
+ +editFields(long id, String title, Priority priority, LocalDate due, boolean changeDue) Task
+ +changeStatus(long id, boolean done) Task
+ +deleteTask(long id, boolean confirmed) boolean
+ +overdue() List~OverdueTask~
+}
+class ListService {
+ +create(String name) TodoList
+ +all() List~ListSummary~
+ +delete(long id) void
+}
+class TaskService {
+ +add(long listId, TaskDraft draft) Task
+ +all(long listId) List~Task~
+ +get(long id) Task
+ +edit(long id, TaskDraft draft) Task
+ +editFields(long id, String title, Priority priority, LocalDate due, boolean changeDue) Task
+ +changeStatus(long id, boolean done) Task
+ +delete(long id, boolean confirmed) boolean
+ +overdue() List~OverdueTask~
+}
+class Session {
+ -Long userId
+ +open(long id) void
+ +close() void
+ +loggedIn() boolean
+ +requireUser() long
+}
+class Ownership {
+ ~user() long
+ ~list(long id) TodoList
+ ~task(long id) Task
+}
+class Validation {
+ ~normalize(String value, int max, String label) String
+ ~dueDate(LocalDate date) void
+ ~draft(TaskDraft draft) TaskDraft
+}
+class PasswordHasher {
+ +hash(String password) String
+ +matches(String password, String stored) boolean
+}
+class AccountRepository {
+ <<interface>>
+ +findByUsername(String username) Optional~Account~
+ +create(String username, String passwordHash) Account
+}
+class ListRepository {
+ <<interface>>
+ +findById(long id) Optional~TodoList~
+ +findByOwner(long ownerId) List~TodoList~
+ +create(long ownerId, String name) TodoList
+ +delete(long id) void
+}
+class TaskRepository {
+ <<interface>>
+ +findById(long id) Optional~Task~
+ +findByList(long listId) List~Task~
+ +create(long listId, TaskDraft draft) Task
+ +update(Task task) void
+ +delete(long id) void
+}
+class AccountStore { -Map rows }
+class ListStore { -Map rows }
+class TaskStore { -Map rows }
+class Account {
+ +long id
+ +String username
+ +String passwordHash
+}
+class TodoList {
+ +long id
+ +long ownerId
+ +String name
+}
+class Task {
+ +long id
+ +long listId
+ +String title
+ +Priority priority
+ +LocalDate due
+ +boolean done
+ +withDetails(TaskDraft draft) Task
+ +withDone(boolean done) Task
+}
+class TaskDraft {
+ +String title
+ +Priority priority
+ +LocalDate due
+}
+class Priority {
+ <<enumeration>>
+ LOW
+ MEDIUM
+ HIGH
+}
+class ListSummary {
+ +long id
+ +String name
+ +long remaining
+}
+class OverdueTask {
+ +Task task
+ +String listName
+}
+Main ..> ConsoleUI
+Main ..> AccountStore
+Main ..> ListStore
+Main ..> TaskStore
+ConsoleUI --> AuthService
+ConsoleUI --> TodoService
+AuthService --> AccountRepository
+AuthService --> Session
+AuthService --> PasswordHasher
+TodoService --> ListService
+TodoService --> TaskService
+TodoService ..> ListSummary
+TodoService ..> OverdueTask
+ListService --> ListRepository
+ListService --> TaskRepository
+ListService --> Ownership
+ListService ..> Validation
+TaskService --> ListRepository
+TaskService --> TaskRepository
+TaskService --> Ownership
+TaskService --> Validation
+Ownership --> Session
+Ownership --> ListRepository
+Ownership --> TaskRepository
+AccountRepository <|.. AccountStore
+ListRepository <|.. ListStore
+TaskRepository <|.. TaskStore
+AccountStore --> Account
+ListStore --> TodoList
+TaskStore --> Task
+Account "1" -- "0..*" TodoList : owns
+TodoList "1" -- "0..*" Task : contains
+Task --> Priority
+Task ..> TaskDraft
+TaskDraft --> Priority
+OverdueTask --> Task

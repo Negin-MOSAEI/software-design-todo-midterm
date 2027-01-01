@@ -1,0 +1,39 @@
+sequenceDiagram
+actor Member
+participant CLI as ConsoleUI
+participant F as TodoService
+participant S as TaskService
+participant O as Ownership
+participant T as TaskRepository
+participant L as ListRepository
+Member->>CLI: ID and new values
+CLI->>F: getTask(id)
+F->>S: get(id)
+S->>O: task(id)
+O->>T: findById(id)
+T-->>O: Optional Task
+O->>L: findById(listId)
+L-->>O: Optional TodoList
+O-->>S: owned task
+S-->>F: task
+F-->>CLI: current task
+CLI->>F: editFields(id,title,p,d,changeDue)
+F->>S: editFields(...)
+S->>O: task(id)
+O->>T: findById(id)
+T-->>O: task
+O->>L: findById(listId)
+L-->>O: list
+O-->>S: task
+S->>S: require unfinished; validate proposed values
+alt valid
+ S->>T: update(replacement)
+ T-->>S: success
+ S-->>F: updated task
+ F-->>CLI: updated task
+ CLI-->>Member: success
+else rejected
+ S-->>F: RuleViolation
+ F-->>CLI: RuleViolation
+ CLI-->>Member: error; no mutation
+end
