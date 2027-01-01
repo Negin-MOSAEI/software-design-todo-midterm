@@ -3,7 +3,7 @@ package todo.repository;
 import java.util.*;
 import todo.model.TodoList;
 
-public final class ListStore {
+public final class ListStore implements ListRepository {
     private final Map<Long, TodoList> rows = new LinkedHashMap<>();
     private long nextId = 1;
 
@@ -19,5 +19,5 @@ public final class ListStore {
         return list;
     }
 
-    public void delete(long id) { rows.remove(id); }
+    public void delete(long id) { if (rows.remove(id) == null) throw new DataAccessException("Missing record on delete"); }
 }

@@ -34,6 +34,8 @@ public final class ConsoleUI {
                 dispatch(command);
             } catch (RuleViolation e) {
                 out.println("خطا: " + e.getMessage());
+            } catch (StorageFailure e) {
+                out.println("خطا: دسترسی به داده‌ها ممکن نیست");
             } catch (NoSuchElementException e) {
                 return;
             } catch (NumberFormatException e) {

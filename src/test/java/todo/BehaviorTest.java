@@ -28,7 +28,10 @@ public class BehaviorTest {
         Session session = new Session();
         MutableClock clock = new MutableClock();
         AuthService auth = new AuthService(accounts, session, new PasswordHasher());
-        TodoService todo = new TodoService(new ListStore(), new TaskStore(), session, clock);
+        ListRepository lists = new ListStore();
+        TaskRepository tasks = new TaskStore();
+        TodoService todo = new TodoService(new ListService(lists, tasks, session),
+            new TaskService(lists, tasks, session, clock));
         // 1–3: registration, authentication, logout, all member operations guarded
         reject(() -> auth.register("  ", "password"), "الزامی");
         reject(() -> auth.register("alice", "short"), "۸");
@@ -116,5 +119,17 @@ public class BehaviorTest {
         auth.logout(); auth.login("alice","password");
         check(todo.getTask(t1.id()).equals(t1) && todo.overdue().size()==3,"foreign attempts unchanged");
         System.out.println("PASS: " + checks + " acceptance checks across stories 1–12");
+        ListRepository failing = new ListRepository() {
+            public Optional<TodoList> findById(long id) { throw new DataAccessException("offline"); }
+            public List<TodoList> findByOwner(long owner) { throw new DataAccessException("offline"); }
+            public TodoList create(long owner,String name) { throw new DataAccessException("offline"); }
+            public void delete(long id) { throw new DataAccessException("offline"); }
+        };
+        try {
+            new ListService(failing, tasks, session).all();
+            throw new AssertionError("Storage failure must not look like an empty result");
+        } catch (DataAccessException expected) {
+            System.out.println("PASS: infrastructure failure is distinct from empty query");
+        }
     }
 }
