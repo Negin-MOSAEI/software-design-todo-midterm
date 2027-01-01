@@ -1,1 +1,2 @@
 PASS: 59 acceptance checks across stories 1–12
+PASS: infrastructure failure is distinct from empty query
