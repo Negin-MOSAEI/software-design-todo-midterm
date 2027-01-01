@@ -1,0 +1,14 @@
+flowchart TD
+  Start([Start]) --> A1
+  A1["Member → 1. select Task and desired status"]
+  A1 --> A2
+  A2["System → 2. check owner and different status"]
+  A2 --> A3
+  A3["System → 3. replace status"]
+  A3 --> End([Success])
+  A2 -. alternative 1 .-> X1["2a. missing/foreign"]
+  X1 --> Reject([No change])
+  A2 -. alternative 2 .-> X2["2b. same status → reject"]
+  X2 --> Reject([No change])
+  Start -. guest .-> Auth["Login required"]
+  Auth --> Reject

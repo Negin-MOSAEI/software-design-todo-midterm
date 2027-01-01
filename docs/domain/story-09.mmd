@@ -1,0 +1,16 @@
+flowchart TD
+  Start([Start]) --> A1
+  A1["Member → 1. select Task and propose edits"]
+  A1 --> A2
+  A2["System → 2. check owner, unfinished, validate proposed fields"]
+  A2 --> A3
+  A3["System → 3. replace Task"]
+  A3 --> End([Success])
+  A2 -. alternative 1 .-> X1["2a. missing/foreign"]
+  X1 --> Reject([No change])
+  A2 -. alternative 2 .-> X2["2b. completed"]
+  X2 --> Reject([No change])
+  A2 -. alternative 3 .-> X3["2c. invalid edit → no mutation"]
+  X3 --> Reject([No change])
+  Start -. guest .-> Auth["Login required"]
+  Auth --> Reject

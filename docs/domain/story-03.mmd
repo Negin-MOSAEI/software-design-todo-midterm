@@ -1,0 +1,8 @@
+flowchart TD
+  Start([Start]) --> A1
+  A1["Member → 1. request logout → Session"]
+  A1 --> A2
+  A2["System → 2. close Session"]
+  A2 --> End([Success])
+  A2 -. alternative 1 .-> X1["2a. guest → no session to close"]
+  X1 --> Reject([No change])

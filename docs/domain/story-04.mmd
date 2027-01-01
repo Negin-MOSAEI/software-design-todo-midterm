@@ -1,0 +1,12 @@
+flowchart TD
+  Start([Start]) --> A1
+  A1["Member → 1. enter list name → TodoList"]
+  A1 --> A2
+  A2["System → 2. trim, validate uniqueness"]
+  A2 --> A3
+  A3["System → 3. create list"]
+  A3 --> End([Success])
+  A2 -. alternative 1 .-> X1["2a. invalid/duplicate → reject"]
+  X1 --> Reject([No change])
+  Start -. guest .-> Auth["Login required"]
+  Auth --> Reject
